@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Scene Attendance — Marking Key</title>
+
+<!-- ============================================================
+     SCENE ATTENDANCE — MARKING KEY (Task 1)
+     The official I4 DTS marking key, verbatim, as tappable rows.
+     Tap a criterion to drop down what hitting it looks like +
+     the CIA powers to name. Tap again to hide.
+     Warm / paper theme. Recolour via the tokens in :root.
+     ============================================================ -->
+
+<meta name="description" content="Task 1 Scene Attendance — the official I4 DTS marking key, verbatim, with tap-to-expand prompts and CIA powers." />
+<meta name="color-scheme" content="light" />
+<meta name="theme-color" content="#F4ECDD" />
+
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="assets/icon-180.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="Marking Key" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Scene Attendance — Marking Key (Task 1)" />
+<meta property="og:description" content="The official marking key, verbatim, with tap-to-expand prompts." />
+
+<link rel="stylesheet" href="assets/fonts.css" />
+
+<style>
+/* ---------- WARM TOKENS ---------- */
+:root{
+  --paper:#F4ECDD;          /* warm cream */
+  --paper2:#EFE5D2;
+  --surface:#FCF8EF;        /* warm white card */
+  --surface2:#F8F0E0;       /* inset / expansion */
+  --ink:#382F27;            /* warm near-black */
+  --ink-soft:#574B3D;
+  --muted:#8B7C66;
+  --line:#E6DAC4;
+  --line-soft:#EFE6D5;
+
+  --honey:#ECCB7E;          /* soft highlighter — section bars (echoes the booklet) */
+  --honey-deep:#E2B85B;
+  --honey-line:#D9B257;
+
+  --clay:#C0633C;           /* terracotta — the two laws / emphasis */
+  --clay-ink:#9E4424;
+  --clay-soft:#F2DFD2;
+  --clay-line:#E3B79E;
+
+  --ochre-ink:#9A6A1E;      /* mono chips: section numbers */
+  --ochre-soft:#F1E4C6;
+  --ochre-line:#E0CB95;
+
+  --sage:#6F7F55;           /* quiet accent for "consider" */
+
+  --maxw:760px;
+  --pad:clamp(16px,4.5vw,30px);
+  --radius:14px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --shadow:0 1px 2px rgba(80,60,30,.05), 0 8px 24px rgba(120,90,40,.06);
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:
+    radial-gradient(120% 70% at 50% -8%, #F8F1E4 0%, var(--paper) 46%, var(--paper2) 100%) fixed;
+  color:var(--ink);
+  font-family:"IBM Plex Sans", system-ui, sans-serif;
+  -webkit-font-smoothing:antialiased; -webkit-text-size-adjust:100%;
+  line-height:1.5; letter-spacing:.003em;
+  min-height:100vh;
+}
+
+/* faint warm grid, like ruled paper */
+body::before{
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background-image:linear-gradient(var(--line) 1px, transparent 1px);
+  background-size:100% 40px; opacity:.4;
+  mask-image:radial-gradient(120% 100% at 50% 20%, #000 40%, transparent 86%);
+}
+
+/* ---------- STICKY HEADER ---------- */
+.topbar{
+  position:sticky; top:0; z-index:20;
+  background:rgba(244,236,221,.86); backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  padding:calc(env(safe-area-inset-top) + 10px) max(var(--pad),env(safe-area-inset-right)) 10px max(var(--pad),env(safe-area-inset-left));
+  display:flex; align-items:center; gap:12px;
+}
+.brand{display:flex; flex-direction:column; line-height:1.15;}
+.brand .t{font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:clamp(14px,3.6vw,17px); color:var(--ink); letter-spacing:-.01em;}
+.brand .s{font-family:"IBM Plex Mono",monospace; font-size:clamp(10px,2.6vw,11.5px); color:var(--clay-ink); letter-spacing:.12em; text-transform:uppercase;}
+.toggle-all{
+  margin-left:auto; cursor:pointer; -webkit-appearance:none; appearance:none;
+  font-family:"IBM Plex Mono",monospace; font-size:clamp(10px,2.6vw,12px); font-weight:500;
+  color:var(--clay-ink); background:var(--clay-soft); border:1px solid var(--clay-line);
+  border-radius:999px; padding:.5em .9em; white-space:nowrap;
+  transition:transform .12s var(--ease);
+}
+.toggle-all:active{transform:scale(.95);}
+
+/* ---------- LAYOUT ---------- */
+main{position:relative; z-index:1; max-width:var(--maxw); margin:0 auto;
+  padding:clamp(20px,5vw,34px) var(--pad) calc(56px + env(safe-area-inset-bottom));}
+
+/* ---------- INTRO ---------- */
+.hero{margin-bottom:clamp(18px,4vw,26px);}
+.kick{font-family:"IBM Plex Mono",monospace; font-size:11.5px; letter-spacing:.24em; text-transform:uppercase; color:var(--clay-ink); margin-bottom:10px; display:flex; align-items:center; gap:.7em;}
+.kick .dot{width:6px;height:6px;border-radius:50%; background:var(--clay);}
+.hero h1{font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:clamp(30px,8vw,52px); line-height:1.02; letter-spacing:-.022em; color:var(--ink);}
+.hero .plan{margin-top:14px; color:var(--ink-soft); font-size:clamp(14px,3.4vw,16px); max-width:60ch;}
+.hero .plan b{color:var(--ink); font-weight:600;}
+.meta{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;}
+.meta span{font-family:"IBM Plex Mono",monospace; font-size:11.5px; color:var(--ochre-ink);
+  background:var(--ochre-soft); border:1px solid var(--ochre-line); border-radius:8px; padding:.4em .6em;}
+
+/* two laws banner */
+.laws{margin-top:18px; display:grid; gap:10px;}
+.law{display:flex; gap:12px; align-items:flex-start; background:linear-gradient(180deg,var(--clay-soft),#F6E7DC);
+  border:1px solid var(--clay-line); border-radius:var(--radius); padding:13px 15px;}
+.law .ln{font-family:"IBM Plex Mono",monospace; font-weight:600; color:var(--clay); font-size:18px; flex:0 0 auto; line-height:1.2;}
+.law p{font-family:"Space Grotesk",sans-serif; font-weight:600; font-size:clamp(14px,3.3vw,16.5px); line-height:1.25; color:var(--ink);}
+.law p b{color:var(--clay-ink);}
+
+/* ---------- GROUPS (1.1 … 1.5) ---------- */
+.group{margin-top:clamp(20px,4.5vw,30px);}
+.group-head{
+  display:flex; align-items:baseline; gap:12px;
+  background:linear-gradient(180deg,var(--honey),var(--honey-deep));
+  border:1px solid var(--honey-line); border-radius:11px;
+  padding:11px 15px; box-shadow:var(--shadow);
+}
+.group-head .gn{font-family:"IBM Plex Mono",monospace; font-weight:600; font-size:clamp(15px,3.8vw,18px); color:#7a5a17;}
+.group-head .gt{font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:clamp(15px,3.8vw,19px); color:#3c2f17; letter-spacing:-.01em; text-transform:uppercase;}
+
+/* criterion rows */
+.items{margin-top:8px; display:flex; flex-direction:column; gap:7px;}
+.item{background:var(--surface); border:1px solid var(--line); border-radius:12px; overflow:hidden; box-shadow:var(--shadow);}
+.row{
+  width:100%; cursor:pointer; -webkit-appearance:none; appearance:none; background:none; border:0; text-align:left;
+  display:flex; align-items:flex-start; gap:11px; padding:13px 14px;
+  font-family:inherit; color:var(--ink); transition:background .18s;
+}
+.row:hover{background:#FFFBF3;}
+.row .num{font-family:"IBM Plex Mono",monospace; font-weight:600; font-size:12.5px; color:var(--ochre-ink);
+  background:var(--ochre-soft); border:1px solid var(--ochre-line); border-radius:7px; padding:.28em .42em;
+  flex:0 0 auto; margin-top:.05em; white-space:nowrap;}
+.row .crit{flex:1; font-size:clamp(14px,3.5vw,16px); line-height:1.34; font-weight:500;}
+.row .chev{flex:0 0 auto; color:var(--clay); font-size:15px; margin-top:.18em; transition:transform .28s var(--ease);}
+.item.open .chev{transform:rotate(180deg);}
+.item.open{border-color:var(--clay-line);}
+.item.open .row{background:#FFFBF3;}
+
+/* expansion panel — smooth open via grid rows */
+.panel{display:grid; grid-template-rows:0fr; transition:grid-template-rows .3s var(--ease);}
+.item.open .panel{grid-template-rows:1fr;}
+.panel-in{overflow:hidden;}
+.panel-pad{
+  padding:2px 15px 15px 15px; border-top:1px solid var(--line-soft);
+  margin:0 0 0 0; background:var(--surface2);
+}
+.panel-pad .do{font-size:clamp(13.5px,3.4vw,15.5px); line-height:1.5; color:var(--ink-soft); padding-top:11px;}
+.panel-pad .do b{color:var(--ink); font-weight:600;}
+.panel-pad .lbl{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--sage); margin:11px 0 5px;}
+.panel-pad .pow{display:flex; flex-wrap:wrap; gap:6px; margin-top:9px;}
+.p{font-family:"IBM Plex Mono",monospace; font-size:12px; font-weight:500; color:var(--clay-ink);
+  background:var(--clay-soft); border:1px solid var(--clay-line); border-radius:7px; padding:.32em .5em; white-space:nowrap;}
+.panel-pad .note{margin-top:10px; font-size:13px; color:var(--muted); font-style:italic;}
+
+/* ADVOKATE inline strip */
+.adv{display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-top:10px;}
+.adv .c{background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:7px 8px;}
+.adv .c .l{font-family:"IBM Plex Mono",monospace; font-weight:600; color:var(--ochre-ink); font-size:14px;}
+.adv .c .w{font-size:10.5px; color:var(--muted); line-height:1.2; margin-top:1px;}
+
+/* ---------- FOOTER ---------- */
+footer{max-width:var(--maxw); margin:clamp(26px,6vw,40px) auto 0; padding:18px var(--pad) 0; border-top:1px solid var(--line);
+  font-size:12px; color:var(--muted); line-height:1.5;}
+footer b{color:var(--ink-soft);}
+.result{margin-top:12px; display:flex; gap:10px; align-items:center; font-family:"IBM Plex Mono",monospace; font-size:11.5px; color:var(--muted);}
+.result .box{border:1.5px solid var(--clay-line); border-radius:5px; width:15px; height:15px; display:inline-block;}
+
+@media (max-width:430px){ .adv{grid-template-columns:repeat(2,1fr);} }
+@media (prefers-reduced-motion:reduce){ .panel,.chev,*{transition:none !important;} html{scroll-behavior:auto;} }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="t">Scene Attendance</span>
+    <span class="s">Task 1 · Marking Key</span>
+  </div>
+  <button class="toggle-all" id="toggleAll" aria-label="Expand or collapse all">Expand all</button>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="kick"><span class="dot"></span> I4 Detective · WA Police Force</div>
+    <h1>Scene&nbsp;Attendance</h1>
+    <p class="plan">A <b>20-minute</b> simulated incident scene, marked by direct observation and oral questioning. You attend and manage the scene, identify and manage physical material, and <b>articulate every action and consideration against the 5 Key Investigative Strategies</b>. Each criterion is marked <b>✓ Competent</b> / <b>✗ Not Yet Competent</b>.</p>
+    <div class="meta"><span>20 min</span><span>Direct observation</span><span>Oral questioning</span><span>Articulate 5KIS</span></div>
+
+    <div class="laws">
+      <div class="law"><span class="ln">01</span><p>Preservation of <b>life</b> always overrides preservation of <b>evidence</b>.</p></div>
+      <div class="law"><span class="ln">02</span><p>A <b>PFA preserves</b> a scene — it does <b>NOT</b> authorise a <b>search</b>.</p></div>
+    </div>
+    <p class="note" style="margin-top:14px; color:var(--muted); font-style:italic; font-size:13px;">Tap any criterion to reveal what hitting it looks like and the power to name. Tap again to hide.</p>
+  </section>
+
+  <!-- ===== 1.1 DEFINING THE SCENE ===== -->
+  <section class="group">
+    <div class="group-head"><span class="gn">1.1</span><span class="gt">Defining the Scene</span></div>
+    <div class="items">
+
+      <div class="item">
+        <button class="row" aria-expanded="false"><span class="num">1.1.1</span><span class="crit">Uses Body Worn Camera to capture/record scene and advise witness/victim.</span><span class="chev">▾</span></button>
+        <div class="panel"><div class="panel-in"><div class="panel-pad">
+          <div class="do"><b>BWC on the moment you arrive</b> — say it out loud: "my BWC is recording." Tell the victim, witnesses and everyone present they're being recorded. It captures your actions and their first account.</div>
+          <div class="lbl">Also have ready</div>
+          <div class="do">Your <b>power to be here</b> — dead / seriously injured person, prevent violence, investigate a serious event, occupier's consent, or the Coroners Act if it's a death.</div>
+          <div class="pow"><span class="p">s 36</span><span class="p">s 35</span><span class="p">s 37</span><span class="p">s 30</span><span class="p">Coroners Act</span></div>
+        </div></div></div>
+      </div>
+
+      <div class="item">
+        <button class="row" aria-expanded="false"><span class="num">1.1.2</span><span class="crit">Identify self, identify victim/witness and establish what has occurred.</span><span class="chev">▾</span></button>
+        <div class="panel"><div class="panel-in"><div class="panel-pad">
+          <div class="do"><b>Identify yourself</b>, the victim and everyone present. Get the quick account — "what's happened?" — then <b>listen</b>. Fix each person's status: witness · possible suspect · suspect.</div>
+          <div class="lbl">Then decide your footing</div>
+          <div class="do">Form your <b>reasonable suspicion</b> — can you name a serious offence? <b>Coroners or CIA?</b> Death with no offence → Coroners Act (restrict access). Suspect an offence → CIA. Note the time you switch — don't mix powers.</div>
+          <div class="pow"><span class="p">s 4</span><span class="p">Coroners s 32</span></div>
+        </div></div></div>
+      </div>
+
+      <div class="item">
+        <button class="row" aria-expanded="false"><span class="num">1.1.3</span><span class="crit">Prioritise Actions. (Establish PFA, broadcast BOLO, preserve life, etc.)</span><span class="chev">▾</span></button>
+        <div class="panel"><div class="panel-in"><div class="panel-pad">
+          <div class="do">Priority order out loud: <b>Life</b> → <b>PFA / lock down</b> (needs an offence — enter to establish, set the boundary) → <b>BOLO</b> (you can describe them now) → <b>Forensics</b>. Record it now — date, time, the facts — before you act.</div>
+          <div class="pow"><span class="p">s 40</span><span class="p">s 46</span></div>
+          <div class="note">Life over evidence — always.</div>
+        </div></div></div>
+      </div>
+
+      <div class="item">
+        <button class="row" aria-expanded="false"><span class="num">1.1.4</span><span class="crit">Identify the primary incident scene.</span><span class="chev">▾</span></button>
+        <div class="panel"><div class="panel-in"><div class="panel-pad">
+          <div class="do">Name the <b>primary scene</b> — where the offence actually happened.</div>
+        </div></div></div>
+      </div>
+
+      <div class="item">
+        <button class="row" aria-expanded="false"><span class="num">1.1.5</span><span class="crit">Identify any secondary incident scenes.</span><span class="chev">▾</span></button>
+        <div class="panel"><div class="panel-in"><div class="panel-pad">
+          <div class="do">Escape route · the <b>offender</b> · their clothing · on the victim · dropped items · vehicles · the hospital.</div>
+          <div class="note">The offender is a scene.</div>
+        </div></div></div>
+      </div>
+
+      <div class="item">
+        <button class="row" aria-expanded="false"><span class="num">1.1.6</span><span class="crit">Determine the size of the scene by considering a number of relevant variables. How will you define, contain and control your scene?</span><span class="chev">▾</span></button>
+        <div class="panel"><div class="panel-in"><div class="panel-pad">
+          <div class="do">Weigh the <b>routes in and out, terrain, weather</b> and the offence. <b>Big first, then bring it in</b> — set the PFA boundary. Then state your plan in three words: <b>Define · Contain · Control</b>.</div>
+          <div class="pow"><span class="p">s 46</span></div>
+          <div class="note">You can shrink a scene — you can't grow back lost evidence.</div>
+        </div></div></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== 1.2 CONTAINING THE SCENE ===== -->
+  <section class="group">
+    <div class="group-head"><span class="gn">1.2</span><span class="gt">Containing the Scene</span></div>
+    <div class="items">
+
+      <div class="item">
+        <button class="row" aria-expanded="false"><span class="num">1.2.1</span><span class="crit">Uses verbal instructions where appropriate.</span><span class="chev">▾</span></button>
+        <div class="panel"><div class="panel-in"><div class="panel-pad">
+          <div class="do"><b>Everyone out</b> — police, animals, bystanders. Exclude / remove them. Disobeying a lawful order is an offence; use reasonable force if needed.</div>
+          <div class="pow"><span class="p">s 47(2)</span><span class="p">s 153</span><span class="p">s 16</span></div>
+        </div></div></div>
+      </div>
+
+      <div class="item">
+        <button class="row" aria-expanded="false"><span class="num">1.2.2</span><span class="crit">Uses police barrier tape and physical barriers where appropriate.</span><span class="chev">▾</span></button>
+        <div class="panel"><div class="panel-in"><div class="panel-pad">
+          <div class="do"><b>Tape + physical barriers, and post guards.</b> Tape's useless without a guard — think more than one. Protect evidence from the weather: <b>photograph first, then cover</b>.</div>
+        </div></div></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== 1.3 CONTROLLING THE SCENE ===== -->
+  <section class="group">
+    <div class="group-head"><span class="gn">1.3</span><span class="gt">Controlling the Scene</span></div>
+    <div class="items">
+
+      <div class="item">
+        <button class="row" aria-expanded="false"><span class="num">1.3.1</span><span class="crit">Restrict access as appropriate.</span><span class="chev">▾</span></button>
+        <div class="panel"><div class="panel-in"><div class="panel-pad">
+          <div class="do"><b>One way in, one way out</b> — authorised people only (authorised = by the OIC of the investigation). Set a <b>command point outside the cordon</b>. You are the <b>Scene Controller</b> until relieved by someone more senior. Start the running sheet from lock-down — log everyone in / out.</div>
+          <div class="lbl">Where can I actually search?</div>
+          <div class="do">A PFA does <b>not</b> search. Three routes: <b>consent</b> · <b>search warrant</b> · <b>senior-officer approval</b>. Watch the 6-hour rule.</div>
+          <div class="pow"><span class="p">s 47(1)</span><span class="p">s 30</span><span class="p">s 47(3)</span><span class="p">s 48</span></div>
+        </div></div></div>
+      </div>
+
+      <div class="item">
+        <button class="row" aria-expanded="false"><span class="num">1.3.2</span><span class="crit">Uses verbal instructions where appropriate.</span><span class="chev">▾</span></button>
+        <div class="panel"><div class="panel-in"><div class="panel-pad">
+          <div class="do"><b>Own the scene</b> — task your people and hold them to it. Direct who stands where, who logs, who guards. Command, not arrogant.</div>
+        </div></div></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== 1.4 ACTIONS AT SCENE ===== -->
+  <section class="group">
+    <div class="group-head"><span class="gn">1.4</span><span class="gt">Actions at Scene</span></div>
+    <div class="items">
+
+      <div class="item">
+        <button class="row" aria-expanded="false"><span class="num">1.4.1</span><span class="crit">Obtain relevant photographs required.</span><span class="chev">▾</span></button>
+        <div class="panel"><div class="panel-in"><div class="panel-pad">
+          <div class="do"><b>Photograph everything in situ — before anything moves.</b> Never move → replace → photograph; it can be excluded. Add a <b>scene sketch with a datum point</b>.</div>
+          <div class="note">One of the two most-dropped marks. Say it every time.</div>
+        </div></div></div>
+      </div>
+
+      <div class="item">
+        <button class="row" aria-expanded="false"><span class="num">1.4.2</span><span class="crit">Identify and seize physical material correctly explaining procedure and considerations.</span><span class="chev">▾</span></button>
+        <div class="panel"><div class="panel-in"><div class="panel-pad">
+          <div class="do"><b>Photos first</b> → seize on grounds → can't move it → list on request. Vehicles handled under their own power. Brief the FFO and state your scene authority.</div>
+          <div class="pow"><span class="p">s 146</span><span class="p">s 147</span><span class="p">s 150</span><span class="p">s 39</span></div>
+          <div class="lbl">If the offender is here</div>
+          <div class="do">The body is a scene — <b>paper bags on hands, no latex</b>; plan <b>bloods ASAP after arrest</b> (removes the intoxication / insanity defence). Search of place / vehicle on a senior-officer order.</div>
+          <div class="pow"><span class="p">s 128</span><span class="p">s 138</span><span class="p">s 133</span><span class="p">s 133(4)</span></div>
+        </div></div></div>
+      </div>
+
+      <div class="item">
+        <button class="row" aria-expanded="false"><span class="num">1.4.3</span><span class="crit">Identify and record relevant witnesses and potential witnesses.</span><span class="chev">▾</span></button>
+        <div class="panel"><div class="panel-in"><div class="panel-pad">
+          <div class="do"><b>Separate</b> them · contact details · brief account · welfare · record. Status can shift: any suspicion → caution, on video; reasonable suspicion → arrest.</div>
+          <div class="pow"><span class="p">s 28</span><span class="p">s 138</span><span class="p">s 128</span></div>
+          <div class="lbl">Run ADVOKATE on every significant person / vehicle</div>
+          <div class="adv">
+            <div class="c"><div class="l">A</div><div class="w">Amount of time observed</div></div>
+            <div class="c"><div class="l">D</div><div class="w">Distance</div></div>
+            <div class="c"><div class="l">V</div><div class="w">Visibility</div></div>
+            <div class="c"><div class="l">O</div><div class="w">Obstructions</div></div>
+            <div class="c"><div class="l">K</div><div class="w">Known before</div></div>
+            <div class="c"><div class="l">A</div><div class="w">Any reason to remember</div></div>
+            <div class="c"><div class="l">T</div><div class="w">Time elapsed</div></div>
+            <div class="c"><div class="l">E</div><div class="w">Errors / discrepancies</div></div>
+          </div>
+        </div></div></div>
+      </div>
+
+      <div class="item">
+        <button class="row" aria-expanded="false"><span class="num">1.4.4</span><span class="crit">Obtain and record all decisions made, including informed consent or other CIA powers used.</span><span class="chev">▾</span></button>
+        <div class="panel"><div class="panel-in"><div class="panel-pad">
+          <div class="do"><b>No silent decisions.</b> Record every decision and <b>name the power</b> — informed consent, or the specific CIA power you're using. Every action has a power and a time.</div>
+          <div class="pow"><span class="p">s 30</span></div>
+        </div></div></div>
+      </div>
+
+      <div class="item">
+        <button class="row" aria-expanded="false"><span class="num">1.4.5</span><span class="crit">Identify actions as per 5KIS.</span><span class="chev">▾</span></button>
+        <div class="panel"><div class="panel-in"><div class="panel-pad">
+          <div class="do">Walk the <b>5 Key Investigative Strategies</b> out loud:</div>
+          <div class="do" style="margin-top:8px;"><b>1 Witnesses</b> · <b>2 Suspects</b> · <b>3 Physical material</b> · <b>4 Intelligence</b> · <b>5 Public awareness</b>.</div>
+          <div class="lbl">Don't forget</div>
+          <div class="do"><b>Intelligence</b> — IMS / records, prior history, telco / CCTV / ANPR / LBS, business records by Order to Produce. <b>Public awareness</b> — CCTV canvass with exact time checks, media / BOLO.</div>
+          <div class="pow"><span class="p">s 52</span><span class="p">s 55</span></div>
+        </div></div></div>
+      </div>
+
+      <div class="item">
+        <button class="row" aria-expanded="false"><span class="num">1.4.6</span><span class="crit">Liaises with relevant WA Police Force business units, where appropriate.</span><span class="chev">▾</span></button>
+        <div class="panel"><div class="panel-in"><div class="panel-pad">
+          <div class="do">FFO / forensics · SOC · intel · canine · PolAir · hospital · on-call squad.</div>
+        </div></div></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== 1.5 INITIAL ACCOUNT / SCENE RUNNING SHEET ===== -->
+  <section class="group">
+    <div class="group-head"><span class="gn">1.5</span><span class="gt">Initial Account / Scene Running Sheet</span></div>
+    <div class="items">
+
+      <div class="item">
+        <button class="row" aria-expanded="false"><span class="num">1.5.1</span><span class="crit">Particulars of witness and initial account obtained.</span><span class="chev">▾</span></button>
+        <div class="panel"><div class="panel-in"><div class="panel-pad">
+          <div class="do">Capture each <b>witness's particulars</b> and their <b>initial account</b>.</div>
+        </div></div></div>
+      </div>
+
+      <div class="item">
+        <button class="row" aria-expanded="false"><span class="num">1.5.2</span><span class="crit">Obtain full incident report details, including time, location, victim details, property descriptions and value, suspect description etc.</span><span class="chev">▾</span></button>
+        <div class="panel"><div class="panel-in"><div class="panel-pad">
+          <div class="do"><b>Full IR:</b> time · location · victim details · property descriptions + value · suspect description.</div>
+        </div></div></div>
+      </div>
+
+      <div class="item">
+        <button class="row" aria-expanded="false"><span class="num">1.5.3</span><span class="crit">Running sheet contains necessary detail (time and date, officer performing action, witnesses spoken to, places visited, phone calls made, request for assistance, items seized etc.)</span><span class="chev">▾</span></button>
+        <div class="panel"><div class="panel-in"><div class="panel-pad">
+          <div class="do"><b>Running sheet from lock-down:</b> time / date · officer performing action · witnesses spoken to · places visited · phone calls made · requests for assistance · items seized.</div>
+          <div class="lbl">Corroborate the five times (2nd person)</div>
+          <div class="do">PFA established · consent withdrawn · SW applied · SW granted / refused · PFA disestablished.</div>
+          <div class="note">The running sheet is the other most-dropped mark. Say it every time.</div>
+        </div></div></div>
+      </div>
+
+      <div class="item">
+        <button class="row" aria-expanded="false"><span class="num">1.5.4</span><span class="crit">Critical decisions made recorded appropriately with sufficient detail.</span><span class="chev">▾</span></button>
+        <div class="panel"><div class="panel-in"><div class="panel-pad">
+          <div class="do">Every <b>critical decision</b> — the <b>why</b> and the <b>time</b>. Re-check at the end: "has anything changed? any status change?" Re-articulate if so — then <b>back yourself</b> and hand over cleanly.</div>
+        </div></div></div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <div>Criteria <b>1.1.1 – 1.5.4</b> are reproduced verbatim from the <b>WA Police Force — I4 Detective Investigation Training Course, Candidate Assessment Book (v2.0)</b>, Task 1 — Scene Attendance. The drop-downs are study prompts and the CIA powers to name; they are not part of the marking key.</div>
+    <div class="result"><span class="box"></span> Competent &nbsp;·&nbsp; <span class="box"></span> Not Yet Competent</div>
+  </footer>
+
+</main>
+
+<script>
+/* ---- accordion ---- */
+const items = Array.from(document.querySelectorAll('.item'));
+items.forEach(it=>{
+  const btn = it.querySelector('.row');
+  btn.addEventListener('click', ()=>{
+    const open = it.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true':'false');
+  });
+});
+
+/* ---- expand / collapse all ---- */
+const tg = document.getElementById('toggleAll');
+tg.addEventListener('click', ()=>{
+  const anyClosed = items.some(it=>!it.classList.contains('open'));
+  items.forEach(it=>{
+    it.classList.toggle('open', anyClosed);
+    it.querySelector('.row').setAttribute('aria-expanded', anyClosed?'true':'false');
+  });
+  tg.textContent = anyClosed ? 'Collapse all' : 'Expand all';
+});
+
+/* ---- service worker: offline ---- */
+if('serviceWorker' in navigator){
+  window.addEventListener('load', ()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); });
+}
+</script>
+</body>
+</html>
